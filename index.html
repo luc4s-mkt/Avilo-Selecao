@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:," />
-    <title>Avilo Seleção</title>
+    <title>Seleção Oliveira — Seleção de Fotos</title>
     <style>
       :root {
         --bg-app: #0c0c0e;
@@ -675,6 +675,20 @@
       .failed-panel li { color: #e7e5de; word-break: break-all; }
       .failed-panel li span { color: var(--text-muted); }
 
+      .correcoes {
+        background-color: var(--bg-panel);
+        border: 1px solid var(--gold);
+        border-radius: var(--radius);
+        padding: 14px 18px;
+        margin-bottom: 16px;
+        font-size: 0.86rem;
+        line-height: 1.55;
+        color: #d8d5cc;
+      }
+      .correcoes summary { cursor: pointer; font-weight: 700; color: var(--gold-strong); min-height: 2.25rem; display: flex; align-items: center; }
+      .correcoes ul { margin: 8px 0 8px 1.2rem; display: flex; flex-direction: column; gap: 7px; }
+      .correcoes strong { color: #fff; }
+
       /* ---------- Sessão restaurada ---------- */
       .restore-banner {
         border: 1px solid var(--gold);
@@ -901,7 +915,7 @@
 
     <header>
       <div class="brand">
-        <h1>Avilo <em>Seleção</em></h1>
+        <h1>Seleção <em>Oliveira</em></h1>
         <span class="phase">Fase 1 · Seleção de fotos de evento</span>
       </div>
       <div class="safety-notice">
@@ -952,6 +966,20 @@
         <input type="file" id="filesInput" multiple hidden />
       </section>
 
+      <!-- Diagnóstico honesto do que estava errado (pedido do fotógrafo, 2026-12-12) -->
+      <details class="correcoes">
+        <summary>O que estava errado e o que foi corrigido nesta versão — toque para ler</summary>
+        <ul>
+          <li><strong>Nitidez dura demais:</strong> para uma foto ser “boa”, a régua antiga exigia um nível de detalhe que foto boa de casamento e de show (pele lisa, pouca luz, fundo desfocado de propósito) não atinge. Foto boa caía em “revisar” e até em “ruim”. A régua foi recalibrada e agora leva em conta o contraste da cena: foto escura não é punida por ser escura.</li>
+          <li><strong>Luz condenando foto boa:</strong> vestido branco, flash, luz de palco e fundo preto de show faziam a foto ser marcada “estourada” ou “escura demais” com pouquíssimo branco/preto no assunto. Agora só reprova por luz quem perdeu detalhe de verdade.</li>
+          <li><strong>Borrão de movimento falso:</strong> palco, arquitetura e qualquer cena com linhas naturais eram lidos como borrão. Agora só é borrão se a nitidez também estiver baixa.</li>
+          <li><strong>Olho e corte:</strong> um olho piscando jogava a foto para revisar e enquadramento fechado virava “ruim”. Agora olho fechado só conta com os dois olhos, e corte na borda é só “revisar”, nunca descarte automático.</li>
+          <li><strong>Demora:</strong> no computador as fotos grandes eram analisadas uma por vez, cada foto era desenhada duas vezes, os contadores varriam a lista inteira a cada foto e o salvamento fazia duas gravações por foto. Agora são 6 fotos em paralelo no computador (3 no celular), um desenho só, contadores e salvamento em lote.</li>
+          <li><strong>Preto e branco:</strong> a conversão forçava toda foto para o mesmo cinza médio e lavava o clima da cena. Agora preserva a luz original, com mistura de canais que favorece a pele e contraste leve. E a exportação agora vem <strong>só colorida por padrão</strong> — o preto e branco entra só se você escolher em “Versões”, o que também deixa o download bem mais rápido.</li>
+        </ul>
+        <p>A regra nova é simples: <strong>só vai para “ruim” o que está claramente perdido</strong> (desfocado/borrado de verdade, luz sem detalhe). Dúvida leve não condena foto boa — e quem decide o descarte final continua sendo você.</p>
+      </details>
+
       <!-- Sessão anterior restaurada -->
       <section class="restore-banner" id="restoreBanner" hidden>
         <h2 id="restoreTitle">Sessão anterior restaurada</h2>
@@ -975,7 +1003,7 @@
         <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill"></div></div>
         <div class="engine-line" id="engineLine">Análise pelo assunto principal de cada foto: nitidez, exposição e borrão são medidos na região do assunto — com rosto visível, também os olhos dele (olho fechado vai sempre para “revisar”).</div>
         <div class="batch-line">
-          <span id="batchLine">A análise rápida roda 3 fotos por vez e a miniatura aparece antes do resultado — aguenta eventos de milhares de fotos sem travar.</span>
+          <span id="batchLine">A análise rápida roda várias fotos por vez (6 no computador, 3 no celular) e a miniatura aparece antes do resultado — aguenta eventos de milhares de fotos sem travar.</span>
           <button type="button" id="btnCancel" hidden>Cancelar análise</button>
         </div>
         <div class="recv-counters" aria-label="Controle de recebimento das fotos">
@@ -1045,8 +1073,8 @@
           </label>
           <label class="zip-versoes" for="zipVersoesSelect">Versões:
             <select id="zipVersoesSelect">
-              <option value="coloridas">Só coloridas</option>
-              <option value="ambas" selected>Coloridas + preto e branco</option>
+              <option value="coloridas" selected>Só coloridas</option>
+              <option value="ambas">Coloridas + preto e branco</option>
               <option value="pb">Só preto e branco</option>
             </select>
           </label>
@@ -1080,8 +1108,8 @@
         </label>
         <label class="ms-field" for="zipVersoesSelectMobile">Versões:
           <select id="zipVersoesSelectMobile">
-            <option value="coloridas">Só coloridas</option>
-            <option value="ambas" selected>Coloridas + preto e branco</option>
+            <option value="coloridas" selected>Só coloridas</option>
+            <option value="ambas">Coloridas + preto e branco</option>
             <option value="pb">Só preto e branco</option>
           </select>
         </label>
@@ -1166,10 +1194,10 @@
     </main>
 
     <footer>
-      Análise local no navegador, julgada pelo ASSUNTO PRINCIPAL de cada foto: com rosto visível, a região do rosto (MediaPipe) ancora a medição; sem rosto, o assunto é estimado pela textura e pelo centro do quadro. Nitidez (variância do Laplaciano), exposição (histograma) e borrão de movimento são medidos dentro dessa região — fundo desfocado de propósito ou fundo estourado não reprovam a foto; quem reprova é o assunto mole, estourado, escuro ou borrado.
+      Análise local no navegador, julgada pelo ASSUNTO PRINCIPAL de cada foto: com rosto visível, a região do rosto (MediaPipe) ancora a medição; sem rosto, o assunto é estimado pela textura e pelo centro do quadro. Nitidez (variância do Laplaciano), exposição (histograma) e borrão de movimento são medidos dentro dessa região — fundo desfocado de propósito ou fundo estourado não reprovam a foto; quem reprova é só o assunto claramente perdido: desfocado ou borrado de verdade, ou luz sem detalhe. Foto escura de show ou vestido branco não reprovam por si só.
       Foto com olho fechado vai sempre para “revisar”, nunca direto para “ruim”: quem decide descartar é você. Foto sem rosto visível (costas, plano aberto, detalhe) não é penalizada — ela é julgada pelo assunto estimado. A seleção é uma triagem: confira as marcadas como “revisar” antes de entregar.
       Na exportação, o seletor “Versões” inclui a versão em preto e branco de cada foto selecionada (subpasta preto-e-branco, dentro da pasta do evento):
-      a conversão é feita foto a foto, por luminância, com contraste automático e realce de luzes e sombras conforme a exposição de cada uma — sem estourar os brancos nem fechar os pretos. No modal de cada foto, o botão “Ver em preto e branco” mostra a prévia antes de exportar.
+      a conversão é feita foto a foto, com mistura de canais que favorece a pele e contraste leve, preservando o clima de luz de cada foto — sem lavar o preto nem estourar o branco. Por padrão a exportação vem só colorida; o preto e branco entra quando você escolhe em “Versões”. No modal de cada foto, o botão “Ver em preto e branco” mostra a prévia antes de exportar.
       A exportação é uma PASTA com o nome que você digitar em “Título do evento”, sem ZIP: no computador (Chrome/Edge), o botão “Baixar pasta com as selecionadas” abre o painel “Salvar fotos em” — toque em “Escolher pasta e salvar”, a escolha abre já em Downloads, e você confirma Downloads, escolhe outra pasta ou cria uma pasta nova na própria janela; a pasta do evento é criada dentro do local escolhido. No celular, o painel “Salvar as fotos no celular” entrega tudo pelo compartilhar do aparelho: no iPhone, escolha “Salvar em Arquivos” e crie a pasta com o nome do evento pelo ícone de pasta com “+” antes de salvar; se o aparelho recusar o lote inteiro, o mesmo painel salva em lotes de 10 fotos na mesma pasta.
     </footer>
 
@@ -1318,22 +1346,22 @@
 
       // ---------------- Configurações ----------------
       var CONFIG = {
-        sharpnessThreshold: 170,      // variância do Laplaciano mínima p/ considerar nítida (rigor cirúrgico: barra bem mais alta que a antiga, de 100)
-        sharpnessReviewBand: 1.5,     // até 1,5x o limiar = zona de dúvida (revisar); era 1,8x e aprovava foto mole demais
-        overexposedThreshold: 2.5,    // % de pixels brancos puros p/ considerar estourada
-        overexposedReviewBand: 1.2,   // % a partir da qual a exposição vira dúvida
-        underexposedThreshold: 15,    // % de pixels pretos puros p/ considerar escura demais
-        underexposedReviewBand: 8,    // % a partir da qual vira dúvida
-        eyeClosedThreshold: 0.5,      // blendshape eyeBlink p/ olho fechado (mais sensível: piscada detectada vai sempre p/ revisar)
+        sharpnessThreshold: 85,       // RECALIBRADO (2026-12-12): 170 + faixa 1,5x exigia variância >255 p/ "boa" e condenava foto boa de casamento/show (pele lisa, pouca luz, baixo contraste) a revisar/ruim. Só reprova o claramente perdido.
+        sharpnessReviewBand: 1.15,    // zona de dúvida estreita: acima de ~98 (padrão) a foto é boa
+        overexposedThreshold: 18,     // % de branco puro NO ASSUNTO p/ "estourada": vestido branco, flash e luz de palco não reprovam mais (era 2,5%)
+        overexposedReviewBand: 9,     // % a partir da qual vira dúvida (era 1,2%)
+        underexposedThreshold: 60,    // % de preto puro NO ASSUNTO p/ "escura demais": fundo de show/terno/cabelo não reprovam foto com rosto iluminado (era 15%)
+        underexposedReviewBand: 42,   // % a partir da qual vira dúvida (era 8%)
+        eyeClosedThreshold: 0.55,     // olho fechado só com OS DOIS olhos acima disto (ou um acima de 0,85): piscada de um olho / olhar p/ baixo não condena
         faceDetectionConfidence: 0.65,
         facePresenceConfidence: 0.65,
-        edgeMargin: 0.015,            // rosto encostando na borda = pessoa cortada
-        maxAnalysisDimension: 800,    // canvas da verificação de rosto: no máximo 800px (rapidez)
-        sharpnessDimension: 1200,     // canvas da nitidez: até 1200px — reduzir p/ 800 suavizava a foto e escondia o desfoque
+        edgeMargin: 0.005,            // rosto encostando na borda = pessoa cortada
+        maxAnalysisDimension: 640,    // canvas da verificação de rosto: no máximo 800px (rapidez)
+        sharpnessDimension: 900,      // canvas da nitidez: 900px (era 1200) — 44% menos pixels por foto, mesma decisão com o limiar recalibrado
         retryDimension: 640,          // 2ª tentativa de leitura usa canvas menor
         loadTimeoutMs: 15000,         // tempo máximo p/ decodificar uma foto (15s)
-        thumbMaxDimension: 480,       // miniatura do card: no máximo 480px
-        thumbQuality: 0.72,           // miniatura do card: JPEG qualidade 0.72
+        thumbMaxDimension: 360,       // miniatura do card: no máximo 480px
+        thumbQuality: 0.68,           // miniatura do card: JPEG qualidade 0.72
         mediapipeTimeoutMs: 3000,     // verificação de rosto manual (botão): se passar de 3s, desliga na sessão
         mediapipeAnaliseTimeoutMs: 12000, // 1ª carga do modelo de rosto DENTRO da análise: teto maior, é uma vez por sessão
         wasmUrl: "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm",
@@ -1382,7 +1410,7 @@
             faceLandmarker = await vision.FaceLandmarker.createFromOptions(fileset, {
               baseOptions: { modelAssetPath: CONFIG.modelUrl },
               runningMode: "IMAGE",
-              numFaces: 20,
+              numFaces: 8,
               minFaceDetectionConfidence: CONFIG.faceDetectionConfidence,
               minFacePresenceConfidence: CONFIG.facePresenceConfidence,
               minTrackingConfidence: 0.5,
@@ -1793,12 +1821,32 @@
       // cascata de arquivos grandes (> 5 MB) roda UMA por vez no app
       // inteiro; fotos pequenas continuam 3 em paralelo.
       var TAMANHO_ARQUIVO_GRANDE = 5 * 1024 * 1024;
-      var travaGrandes = Promise.resolve();
+      // No computador, serializar TODA foto >5MB (quase todo JPG de
+      // câmera) era o maior freio do lote: 3 trabalhadores, mas 1
+      // decodificando por vez. Desktop aguenta 3 grandes em paralelo;
+      // celular mantém 1 (memória do iPhone).
+      var EH_DESKTOP = !/iPhone|iPad|Android/i.test(navigator.userAgent || "") && (navigator.hardwareConcurrency || 4) >= 6;
+      var LIMITE_GRANDES = EH_DESKTOP ? 3 : 1;
+      var grandesAtivas = 0;
+      var filaGrandes = [];
       function comTravaGrande(file, fn) {
         if (!file || typeof file.size !== "number" || file.size <= TAMANHO_ARQUIVO_GRANDE) return fn();
-        var resultado = travaGrandes.then(fn, fn);
-        travaGrandes = resultado.then(function () {}, function () {});
-        return resultado;
+        return new Promise(function (resolve, reject) {
+          function executar() {
+            grandesAtivas++;
+            Promise.resolve().then(fn).then(function (v) {
+              grandesAtivas--;
+              var prox = filaGrandes.shift(); if (prox) prox();
+              resolve(v);
+            }, function (e) {
+              grandesAtivas--;
+              var prox = filaGrandes.shift(); if (prox) prox();
+              reject(e);
+            });
+          }
+          if (grandesAtivas < LIMITE_GRANDES) executar();
+          else filaGrandes.push(executar);
+        });
       }
 
       // Erro final da cascata, TIPADO: o card usa tipoFalha para dizer
@@ -2351,21 +2399,25 @@
         var y1 = Math.max(y0 + 1, Math.min(altura, reg.y1));
         var area = (x1 - x0) * (y1 - y0);
         var passo = area > 200000 ? 2 : 1;
-        var total = 0, estourados = 0, pretos = 0;
+        var total = 0, estourados = 0, pretos = 0, somaLum = 0, somaLumQ = 0;
         for (var y = y0; y < y1; y += passo) {
           var baseLinha = (y * largura + x0) * 4;
           for (var x = x0; x < x1; x += passo) {
             var i = baseLinha + (x - x0) * 4;
             if (pixels[i] >= 250 && pixels[i + 1] >= 250 && pixels[i + 2] >= 250) estourados++;
             else if (pixels[i] <= 5 && pixels[i + 1] <= 5 && pixels[i + 2] <= 5) pretos++;
+            var lum = 0.299 * pixels[i] + 0.587 * pixels[i + 1] + 0.114 * pixels[i + 2];
+            somaLum += lum; somaLumQ += lum * lum;
             total++;
           }
         }
-        if (!total) return { estourados: 0, pretos: 0, nota: 100 };
+        if (!total) return { estourados: 0, pretos: 0, nota: 100, media: 128, desvio: 55 };
         var pctEst = (estourados / total) * 100;
         var pctPreto = (pretos / total) * 100;
-        var nota = limitar(100 - pctEst * 4 - pctPreto * 3, 0, 100);
-        return { estourados: pctEst, pretos: pctPreto, nota: Math.round(nota) };
+        var mediaLum = somaLum / total;
+        var desvioLum = Math.sqrt(Math.max(0, somaLumQ / total - mediaLum * mediaLum));
+        var nota = limitar(100 - Math.max(0, pctEst - 6) * 2.5 - Math.max(0, pctPreto - 30) * 1.2, 0, 100);
+        return { estourados: pctEst, pretos: pctPreto, nota: Math.round(nota), media: mediaLum, desvio: desvioLum };
       }
 
       // Borrão de movimento dentro da região: borrão direcional
@@ -2510,9 +2562,17 @@
         var varRegiao = varianciaRegiao(nitidez.lap, largura, altura, px);
         if (varRegiao === null) varRegiao = nitidez.variancia;
         var blocoRegiao = blocosNaRegiao(nitidez, px);
-        var nitAssunto = Math.max(varRegiao, blocoRegiao * 0.9);
+        var nitBruta = Math.max(varRegiao, blocoRegiao * 0.9);
         var expAssunto = exposicaoRegiao(imageData, largura, altura, px);
         var movimento = borraoMovimentoRegiao(nitidez.cinza, largura, altura, px);
+        // Normalização por contraste: foto de pouca luz/baixo contraste
+        // tem variância do Laplaciano baixa MESMO cravada no foco (a
+        // medida cresce com o quadrado do contraste) — era isso que
+        // jogava foto boa de show/casamento p/ revisar/ruim. Corrige
+        // pela dispersão de luz do assunto, com teto p/ não salvar
+        // foto realmente mole nem premiar ruído de ISO/flash duro.
+        var fatorContraste = limitar(Math.pow(55 / Math.max(18, expAssunto.desvio || 55), 2), 0.75, 2.4);
+        var nitAssunto = nitBruta * fatorContraste;
         return {
           origem: origem,
           regiao: reg,
@@ -2561,7 +2621,7 @@
             if (cats[k].categoryName === "eyeBlinkLeft") blinkE = cats[k].score || 0;
             if (cats[k].categoryName === "eyeBlinkRight") blinkD = cats[k].score || 0;
           }
-          var fechadosEste = (blinkE >= CONFIG.eyeClosedThreshold || blinkD >= CONFIG.eyeClosedThreshold);
+          var fechadosEste = ((blinkE >= CONFIG.eyeClosedThreshold && blinkD >= CONFIG.eyeClosedThreshold) || blinkE >= 0.85 || blinkD >= 0.85);
           if (fechadosEste) {
             olhosFechados = true;
           }
@@ -2624,8 +2684,8 @@
         // borrão direcional forte = borrada por movimento; senão,
         // borrada (foco mole no assunto). Até 1,5x o limiar é a
         // zona de dúvida: revisar.
-        if (nA < limiar * 0.3) motivosRuim.push("desfocada");
-        else if (nA < limiar * 0.62) {
+        if (nA < limiar * 0.22) motivosRuim.push("desfocada");
+        else if (nA < limiar * 0.5) {
           if (assunto.movimento >= 0.55) motivosRuim.push("borrada (movimento)");
           else motivosRuim.push("borrada");
         }
@@ -2635,12 +2695,12 @@
         // (≥0,8) e o detalhe do assunto muito abaixo do de um
         // assunto cravado (< 5x o limiar), é borrão de movimento:
         // ruim, sem depender da faixa de nitidez.
-        else if (assunto.movimento >= 0.8 && nA < limiar * 5) motivosRuim.push("borrada (movimento)");
+        else if (assunto.movimento >= 0.85 && nA < limiar * 1.2) motivosRuim.push("borrada (movimento)"); // cena com linhas naturais (palco, arquitetura) tem gradiente direcional sem estar borrada: só reprova se a nitidez também estiver baixa
         else if (nA < limiar * CONFIG.sharpnessReviewBand) {
           if (assunto.movimento >= 0.7) motivosRevisar.push("possível borrão de movimento");
           else motivosRevisar.push("nitidez do assunto no limite");
         }
-        else if (assunto.movimento >= 0.85 && nA < limiar * 8) motivosRevisar.push("possível borrão de movimento");
+        else if (assunto.movimento >= 0.92 && nA < limiar * 1.5) motivosRevisar.push("possível borrão de movimento");
 
         // ---- Exposição do assunto ----
         if (assunto.estourados >= CONFIG.overexposedThreshold) motivosRuim.push("estourada");
@@ -2654,7 +2714,7 @@
         // REVISAR — pode ser uma piscada numa sequência boa, e quem
         // decide descartar é o fotógrafo, não a triagem.
         if (rostos.rostoDetectado && olhosDoAssunto(rostos)) motivosRevisar.push("olho fechado");
-        if (rostos.rostoDetectado && corteDoAssunto(rostos)) motivosRuim.push("pessoa cortada");
+        if (rostos.rostoDetectado && corteDoAssunto(rostos)) motivosRevisar.push("pessoa cortada na borda — confira o enquadramento"); // corte fechado pode ser estilo: revisar, nunca ruim automático
 
         if (motivosRuim.length) return { status: "ruim", motivos: motivosRuim.concat(motivosRevisar) };
         if (motivosRevisar.length) return { status: "revisar", motivos: motivosRevisar };
@@ -2703,7 +2763,7 @@
           var rostos = ROSTO_SEM_DETECCAO;
           var deteccaoRosto = "nao-verificada";
           var caixaRosto = null;
-          var deteccao = await detectarAssuntoRosto(imagem);
+          var deteccao = await detectarAssuntoRosto(canvas);
           if (deteccao) {
             rostos = deteccao;
             deteccaoRosto = deteccao.rostoDetectado ? "ativa" : "sem-rosto";
@@ -2892,31 +2952,35 @@
             }
             return 1;
           }
-          var bp = percentil(0.004);   // ponto de preto desta foto
-          var wp = percentil(0.996);   // ponto de branco desta foto
-          if (wp - bp < 0.2) {          // foto de baixíssimo contraste: estica só um pouco
-            bp = Math.max(0, bp - 0.05);
-            wp = Math.min(1, wp + 0.05);
-          }
+          // RECALIBRADO (2026-12-12): a versão anterior esticava o
+          // histograma inteiro (0,4%–99,6%), forçava a média de TODA
+          // foto p/ o cinza médio e aplicava curva S de 38% — show
+          // escuro virava cinza lavado, casamento claro escurecia e a
+          // pele ficava chapada. Agora: ajuste leve, preservando o
+          // clima de luz da foto original.
+          var bp = Math.min(percentil(0.002) * 0.5, 0.08);        // preto: só encosta
+          var wp = Math.max(1 - (1 - percentil(0.998)) * 0.5, 0.92); // branco: só encosta
           var faixa = Math.max(0.0001, wp - bp);
 
-          // Gamma de meios-tons: leva a média da foto em direção ao
-          // cinza médio, com limite para foto já bem exposta não mudar.
+          // Gamma discreto: corrige só metade do caminho até o meio-tom.
           var mediaNorm = limitar((media - bp) / faixa, 0.05, 0.95);
-          var expoente = limitar(Math.log(0.5) / Math.log(mediaNorm), 0.65, 1.45);
+          var expoenteBruto = limitar(Math.log(0.46) / Math.log(mediaNorm), 0.7, 1.35);
+          var expoente = limitar(1 + (expoenteBruto - 1) * 0.45, 0.86, 1.16);
 
-          // LUT de 256 entradas com a curva completa desta foto.
           var lut = new Uint8ClampedArray(256);
           for (var v = 0; v < 256; v++) {
             var x = limitar((v / 255 - bp) / faixa, 0, 1);
             x = Math.pow(x, expoente);
-            var s = x * x * (3 - 2 * x);       // smoothstep: pé e ombro macios
-            x = x + (s - x) * 0.38;            // curva S suave (38%)
-            lut[v] = Math.round(6 + x * (249 - 6)); // saída 6–249: sem fechar/estourar
+            var s = x * x * (3 - 2 * x);
+            x = x + (s - x) * 0.18;            // curva S leve (18%, era 38%)
+            lut[v] = Math.round(3 + x * (252 - 3)); // preto rico, branco sem estourar
           }
 
+          // Mistura de canais tipo filme (vermelho clareia a pele,
+          // azul escurece céu/fundo) em aritmética inteira — mais
+          // bonita que luminância pura e mais rápida no lote.
           for (var j = 0; j < px.length; j += 4) {
-            var lum = Math.round(0.2126 * px[j] + 0.7152 * px[j + 1] + 0.0722 * px[j + 2]);
+            var lum = (90 * px[j] + 140 * px[j + 1] + 26 * px[j + 2]) >> 8;
             var nv = lut[lum];
             px[j] = nv; px[j + 1] = nv; px[j + 2] = nv;
           }
@@ -2984,17 +3048,16 @@
       // (não decodifica de novo): canvas de até 800px só para o
       // detector. Usada por tentarAnalisar para localizar o
       // assunto principal de cada foto.
-      async function detectarAssuntoRosto(imagem) {
-        if (mediapipeIndisponivel) return null;
-        var canvas = null;
+      async function detectarAssuntoRosto(canvasAnalise) {
+        // Reusa o canvas da análise (900px): antes cada foto era
+        // desenhada num SEGUNDO canvas de 800px só p/ o detector —
+        // desenho + cópia de pixels repetidos em toda foto do lote.
+        if (mediapipeIndisponivel || !canvasAnalise) return null;
         try {
-          canvas = criarCanvas(imagem, CONFIG.maxAnalysisDimension);
-          return await detectarRostosEmCanvas(canvas, CONFIG.mediapipeAnaliseTimeoutMs);
+          return await detectarRostosEmCanvas(canvasAnalise, CONFIG.mediapipeAnaliseTimeoutMs);
         } catch (erro) {
           console.warn("Falha ao preparar a detecção de rosto desta foto.", erro);
           return null;
-        } finally {
-          if (canvas) { canvas.width = 0; canvas.height = 0; }
         }
       }
 
@@ -3077,7 +3140,7 @@
         counts: { total: 0, boa: 0, revisar: 0, ruim: 0, selecionadas: 0, erros: 0, recebidas: 0, processadas: 0, falharam: 0 }
       };
 
-      var PARALELISMO = 3;      // fotos analisadas ao mesmo tempo (análise rápida)
+      var PARALELISMO = (!/iPhone|iPad|Android/i.test(navigator.userAgent || "") && (navigator.hardwareConcurrency || 4) >= 6) ? 6 : 3; // desktop: 6 em paralelo; celular: 3 (memória)
       var JANELA_RENDER = 150;  // miniaturas renderizadas por vez
 
       var dropZone = document.getElementById("dropZone");
@@ -3237,18 +3300,36 @@
       // Salva UMA foto (chamado a cada foto analisada e a cada mudança
       // de seleção) + o estado geral da sessão. Nunca lança erro:
       // falhar ao salvar não pode travar a análise.
-      function salvarFotoPersistida(item) {
-        if (!item) return;
+      var filaPersistencia = {};
+      var persistenciaTimer = null;
+      function descarregarPersistencia() {
+        persistenciaTimer = null;
+        var itens = Object.keys(filaPersistencia).map(function (k) { return filaPersistencia[k]; });
+        filaPersistencia = {};
+        if (!itens.length) return;
         salvarMetaPersistida();
         abrirDB().then(function (db) {
           if (!db) { agendarSalvarLocalStorage(); return; }
           try {
             var tx = db.transaction("fotos", "readwrite");
-            tx.objectStore("fotos").put(serializarFoto(item));
+            var store = tx.objectStore("fotos");
+            itens.forEach(function (item) { store.put(serializarFoto(item)); });
             tx.onerror = function () { agendarSalvarLocalStorage(); };
           } catch (e) { agendarSalvarLocalStorage(); }
         });
       }
+      function salvarFotoPersistida(item) {
+        // Em lote: antes era 1 transação do IndexedDB (+1 de meta) POR
+        // FOTO, 2x por foto (miniatura + resultado) — freio direto na
+        // fila em eventos de milhares. Agora junta 500ms de fotos numa
+        // transação só; ao esconder/fechar a página, descarrega na hora.
+        if (!item) return;
+        filaPersistencia[item.id] = item;
+        if (!persistenciaTimer) persistenciaTimer = setTimeout(descarregarPersistencia, 500);
+      }
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "hidden" && persistenciaTimer) { clearTimeout(persistenciaTimer); descarregarPersistencia(); }
+      });
 
       function salvarMetaPersistida() {
         abrirDB().then(function (db) {
@@ -3764,10 +3845,10 @@
       }
 
       // ---------- Rigor da seleção ----------
-      var RIGORES = { tolerante: 120, padrao: 170, exigente: 260 };
+      var RIGORES = { tolerante: 55, padrao: 85, exigente: 140 };
       rigorSelect.addEventListener("change", function () {
         if (window.SELECAO_CONFIG) {
-          window.SELECAO_CONFIG.sharpnessThreshold = RIGORES[rigorSelect.value] || 170;
+          window.SELECAO_CONFIG.sharpnessThreshold = RIGORES[rigorSelect.value] || 85;
         }
         salvarMetaPersistida();
         mostrarAviso("Rigor ajustado. Vale para as próximas fotos analisadas.");
@@ -4362,7 +4443,7 @@
           var taxaTxt = taxa > 0 ? " · " + taxa.toFixed(1).replace(".", ",") + " fotos/s" : "";
           var etaTxt = taxa > 0 && faltam > 0 ? " · faltam ~" + Math.max(1, Math.ceil(faltam / taxa)) + "s" : "";
           progressLabel.textContent = "Analisando " + feitas + " de " + total + taxaTxt + etaTxt + "…";
-          batchLine.textContent = "Análise rápida: 3 fotos por vez, miniatura antes do resultado" + taxaTxt + (faltam > 0 ? " · faltam " + faltam + " fotos." : ".");
+          batchLine.textContent = "Análise rápida: " + PARALELISMO + " fotos por vez, miniatura antes do resultado" + taxaTxt + (faltam > 0 ? " · faltam " + faltam + " fotos." : ".");
         } else {
           progressLabel.textContent = "Análise concluída — recebidas " + state.counts.recebidas + " · processadas " + state.counts.processadas + " · falharam " + state.counts.falharam + ".";
         }
@@ -4397,14 +4478,30 @@
         }).join("");
       }
 
+      var ultimoContadores = 0;
+      var contadoresAgendado = null;
       function atualizarContadores() {
+        // Durante o lote, isto era chamado a cada foto e varria a
+        // lista inteira várias vezes + mexia no DOM: custo que cresce
+        // com o tamanho do evento. Agora atualiza no máximo ~5x/s
+        // enquanto processa (e na hora ao terminar).
+        if (state.processing) {
+          var agora = Date.now();
+          if (agora - ultimoContadores < 200) {
+            if (!contadoresAgendado) {
+              contadoresAgendado = setTimeout(function () { contadoresAgendado = null; atualizarContadores(); }, 210);
+            }
+            return;
+          }
+          ultimoContadores = agora;
+        }
         var c = state.counts;
         countRecebidas.textContent = c.recebidas;
         countProcessadas.textContent = c.processadas;
         // Na fila = aguardando + analisando neste instante. Recebidas é
         // sempre o total selecionado: se Recebidas < selecionadas, a
         // restauração mostra o erro no banner — foto nunca some muda.
-        countNaFila.textContent = state.photos.filter(function (p) { return p.status === "pendente" || p.status === "analisando"; }).length;
+        countNaFila.textContent = Math.max(0, c.recebidas - c.processadas);
         countFalharam.textContent = c.falharam;
         atualizarListaFalhas();
         countTotal.textContent = c.total;
@@ -5607,7 +5704,7 @@
         progressLabel.textContent = "Aguardando envio das fotos…";
         progressPercent.textContent = "0%";
         progressFill.style.width = "0%";
-        batchLine.textContent = "A análise rápida roda 3 fotos por vez e a miniatura aparece antes do resultado — aguenta eventos de milhares de fotos sem travar.";
+        batchLine.textContent = "A análise rápida roda várias fotos por vez (6 no computador, 3 no celular) e a miniatura aparece antes do resultado — aguenta eventos de milhares de fotos sem travar.";
         atualizarContadores();
       });
 
